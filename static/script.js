@@ -28,6 +28,13 @@ function desenharLista(dados) {
     lista.appendChild(item);
   }
 
+  var contagem = document.querySelector(".contagem");
+  if (contagem) {
+    contagem.textContent = dados.length
+      ? dados.length + " registro(s)."
+      : "Nenhuma oficina cadastrada.";
+  }
+
   mostrarAviso(dados.length + " registro(s) lido(s) sem recarregar a página.");
 }
 
@@ -36,12 +43,17 @@ if (botaoAtualizar && lista) {
 
   botaoAtualizar.addEventListener("click", function () {
 
-    // ===== ITEM 8 ===================================================
-    // Ao clicar no botao, peca a lista a API, no endereco
-    // /api/oficinas, e redesenhe a lista da pagina com o que chegar,
-    // SEM recarregar. Use as funcoes que ja existem neste arquivo.
-    // Se nao for possivel falar com o servidor, avise na tela.
-    // ================================================================
+    fetch("/api/oficinas")
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Falha ao obter oficinas.");
+        }
+        return resposta.json();
+      })
+      .then(desenharLista)
+      .catch(function () {
+        mostrarAviso("Nao foi possivel atualizar a lista.");
+      });
 
   });
 
