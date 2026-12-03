@@ -28,10 +28,8 @@ def index():
         flash("Oficina cadastrada.")
         return redirect(url_for("oficina.index"))
 
-    # ===== ITEM 3 ====================================================
-    # Conte aqui, na SESSAO, quantas vezes esta pessoa abriu a listagem.
-    # A chave deve se chamar "consultas". O template ja exibe o valor.
-    # =================================================================
+    if request.method == "GET":
+        session["consultas"] = session.get("consultas", 0) + 1
 
     return render_template("index.html", oficinas=OficinaDAO.listar())
 
