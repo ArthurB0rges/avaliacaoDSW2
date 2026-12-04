@@ -13,6 +13,6 @@ Explicação: Basicamente essa respostas acontecem por causa de um ser uma respo
 
 ## R2 (Item 11)
 
-Status observado:
+Status observado: Status code 405 METHOD NOT ALLOWED (isso dentro de inspecionar código na aba Network)
 
-Explicação:
+Explicação: Isso ocorre porque foi enviado um método não aceito pelo endpoint da API, o método aceito é apenas "GET" e foi enviado um "PUT".
